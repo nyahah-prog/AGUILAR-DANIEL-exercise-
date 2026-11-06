@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { getPost, storePost } from '../../api/post';
-import '../styles/post.css';
-import Postcard from './PostCard';
+import './style/post.css';
+import PostCard from './postcard';
 
 export default function Post() {
     const [posts, setPosts] = useState([]);
@@ -48,6 +48,9 @@ export default function Post() {
             } catch (err) {
                 const errMsg =
                     err.response?.data?.message ||
+                    (err.response?.status
+                        ? `Unable to share post (HTTP ${err.response.status}).`
+                        : 'Cannot connect to the Laravel server.') ||
                     'Failed to share post. Please try again.';
 
                 setError(errMsg);
