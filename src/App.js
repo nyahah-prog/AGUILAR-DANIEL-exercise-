@@ -1,10 +1,10 @@
 import './App.css';
-import Post from './component/ui/post';
+import Dashboard from './component/ui/dashboard';
 
 function App() {
   return (
     <>
-      <Post />
+      <Dashboard />
     </>
   );
 }
