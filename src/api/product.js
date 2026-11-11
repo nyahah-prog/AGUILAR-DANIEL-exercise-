@@ -1,4 +1,4 @@
-import api from './axios';
+import api from './axious';
 
 export const getProducts = () => {
     return api.get('/products');
